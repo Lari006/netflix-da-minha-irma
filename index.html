@@ -1,1 +1,172 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netflix da Minha Irmã ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
+header{padding:22px;color:#e50914;font-size:26px;font-weight:bold}
+.hero{padding:65px 25px;background:linear-gradient(0deg,#090909,#511026)}
+.hero h1{font-size:clamp(38px,8vw,55px)}
+.hero p{line-height:1.8;max-width:650px}
+button{border:0;padding:12px 18px;border-radius:5px;cursor:pointer;font-weight:bold}
+.play{background:white;color:black}
+main{padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#1b1b1b;border-radius:8px;overflow:hidden}
+.cover{height:145px;background:linear-gradient(135deg,#480b22,#d52c60);padding:20px;display:flex;align-items:end;font-size:20px;font-weight:bold}
+.card:nth-child(2) .cover{background:linear-gradient(135deg,#132d50,#5886bb)}
+.card:nth-child(3) .cover{background:linear-gradient(135deg,#34210c,#b78c43)}
+.card:nth-child(4) .cover{background:linear-gradient(135deg,#401329,#aa527a)}
+.card:nth-child(5) .cover{background:linear-gradient(135deg,#271039,#8c5aa8)}
+.card:nth-child(6) .cover{background:linear-gradient(135deg,#07392c,#379c78)}
+.content{padding:16px}
+.content p{color:#ccc;line-height:1.6}
+.content button{background:#e50914;color:white}
+.modal{display:none;position:fixed;inset:0;background:#000e;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.box{background:#202020;padding:25px;border-radius:10px;max-width:650px;width:100%;max-height:85vh;overflow:auto}
+.box h2{color:#ff647d}
+.box p{white-space:pre-line;line-height:1.8}
+.close{float:right;background:#444;color:white}
+footer{text-align:center;padding:30px;color:#aaa;line-height:1.8}
+</style>
+</head>
+<body>
+
+<header>NETFLIX ❤️</header>
+
+<section class="hero">
+<p>NETFLIX ORIGINAL • ESPECIAL PARA MINHA IRMÃ</p>
+<h1>Minha irmã,<br>minha história ❤️</h1>
+<p>Uma história de amor, implicâncias, risadas, memórias e um laço que nem o tempo consegue apagar. Algumas pessoas são presentes da vida. Você é um dos meus.</p>
+<button class="play" onclick="abrir('inicio')">▶ Assistir agora</button>
+</section>
+
+<main>
+<h2>🍿 Episódios da nossa história</h2>
+<div class="grid">
+
+<div class="card">
+<div class="cover">❤️ AMOR ORIGINAL</div>
+<div class="content">
+<h3>Minha primeira melhor amiga</h3>
+<p>Uma história que começou antes de tantas outras.</p>
+<button onclick="abrir('amiga')">▶ Assistir</button>
+</div></div>
+
+<div class="card">
+<div class="cover">😂 COMÉDIA FAMILIAR</div>
+<div class="content">
+<h3>Irmãs para todas as temporadas</h3>
+<p>Brigas, implicâncias e risadas sem fim.</p>
+<button onclick="abrir('brigas')">▶ Assistir</button>
+</div></div>
+
+<div class="card">
+<div class="cover">✨ DRAMA EMOCIONANTE</div>
+<div class="content">
+<h3>Ela merece o mundo</h3>
+<p>Uma homenagem à pessoa incrível que tenho como irmã.</p>
+<button onclick="abrir('mundo')">▶ Assistir</button>
+</div></div>
+
+<div class="card">
+<div class="cover">📸 MEMÓRIAS</div>
+<div class="content">
+<h3>Memórias que não saem de cena</h3>
+<p>Momentos que guardarei para sempre.</p>
+<button onclick="abrir('memorias')">▶ Assistir</button>
+</div></div>
+
+<div class="card">
+<div class="cover">💝 AMOR ETERNO</div>
+<div class="content">
+<h3>Uma irmã, um presente</h3>
+<p>Porque ter você na minha vida é uma bênção.</p>
+<button onclick="abrir('presente')">▶ Assistir</button>
+</div></div>
+
+<div class="card">
+<div class="cover">🎬 FINAL? JAMAIS!</div>
+<div class="content">
+<h3>Nossos créditos finais</h3>
+<p>Uma história de irmãs que nunca terá fim.</p>
+<button onclick="abrir('final')">▶ Assistir</button>
+</div></div>
+
+</div>
+
+<h2>❤️ Uma história que não termina</h2>
+<p style="line-height:1.8;color:#ddd">
+Você pode me irritar, me fazer perder a paciência e testar todos os meus limites KKKKK.
+Mas ninguém ocupa o seu lugar.
+<br><br>
+A vida muda, os caminhos mudam, mas você sempre será uma parte de mim.
+<br><br>
+FIM? JAMAIS. SEREMOS IRMÃS EM TODAS AS TEMPORADAS. ❤️
+</p>
+</main>
+
+<div class="modal" id="modal">
+<div class="box">
+<button class="close" onclick="fechar()">✕ Fechar</button>
+<h2 id="titulo"></h2>
+<p id="texto"></p>
+</div>
+</div>
+
+<footer>
+Feito com muito amor para minha irmã ❤️
+<br><br>
+FIM? JAMAIS.<br>
+NOSSA HISTÓRIA CONTINUA...
+</footer>
+
+<script>
+const episodios={
+inicio:[
+"Minha irmã, minha história ❤️",
+"Minha irmã, talvez eu não diga isso tantas vezes quanto deveria, mas quero que você saiba o quanto é especial para mim.\n\nVocê faz parte da minha história de um jeito que ninguém mais faz. Compartilhamos uma vida, momentos, lembranças e um laço que vai muito além de simplesmente termos o mesmo sangue.\n\nNem sempre somos iguais, nem sempre concordamos, mas o amor que tenho por você não depende disso.\n\nSe eu pudesse escolher novamente quem faria parte da minha família, ainda escolheria você."
+],
+amiga:[
+"Minha primeira melhor amiga",
+"A vida nos deu uma coisa muito bonita: a oportunidade de crescer tendo uma irmã.\n\nAlguém com quem compartilhar momentos, segredos, brincadeiras e até aquelas implicâncias que só quem é irmã entende.\n\nTalvez nem todas as nossas lembranças sejam perfeitas, mas todas fazem parte da nossa história.\n\nE que sorte a minha ter você nela."
+],
+brigas:[
+"Irmãs para todas as temporadas 😂",
+"Se nossa vida fosse uma série, teria comédia, drama e episódios em que uma quase perde a paciência com a outra KKKKK.\n\nPorque ser irmã também é saber irritar, provocar, discutir por besteira e depois voltar a conversar como se nada tivesse acontecido.\n\nMas por trás das implicâncias existe um carinho que não desaparece.\n\nVocê pode me tirar do sério, mas continua sendo minha irmã. E isso não muda."
+],
+mundo:[
+"Ela merece o mundo ✨",
+"Eu desejo que a vida seja bonita com você. Que seus sonhos encontrem caminhos, que seu coração tenha paz e que nunca faltem motivos para sorrir.\n\nQuero ver você conquistando suas coisas, sendo feliz e recebendo todo o amor que merece.\n\nMesmo quando eu não souber demonstrar direito, estarei torcendo por você.\n\nVocê merece coisas lindas, minha irmã."
+],
+memorias:[
+"Memórias que não saem de cena 📸",
+"Existem momentos que passam, mas nunca deixam de morar dentro da gente.\n\nAs lembranças, as conversas, as risadas, as fases que vivemos e até as pequenas coisas do dia a dia fazem parte de algo que só nós podemos chamar de nossa história.\n\nO tempo pode mudar muita coisa, mas não apaga o que construímos.\n\nE ainda temos muitos capítulos para viver."
+],
+presente:[
+"Uma irmã, um presente 💝",
+"Ter você como irmã é um presente que a vida me deu.\n\nMesmo com nossas diferenças, existe um vínculo que não se explica facilmente. É saber que compartilhamos uma parte da vida que ninguém mais poderá compartilhar da mesma maneira.\n\nQuero que você nunca duvide do seu valor e do carinho que tenho por você.\n\nVocê é importante para mim, hoje e sempre."
+],
+final:[
+"FIM? JAMAIS! ❤️",
+"Essa série pode ter muitas temporadas, novos capítulos, mudanças de cenário e personagens ao longo da vida.\n\nMas uma coisa continuará igual: você sempre será minha irmã.\n\nObrigada por fazer parte da minha história. Que ainda tenhamos muitas risadas, momentos especiais e lembranças bonitas para guardar.\n\nTe amo, minha irmã. Nossa história continua... ❤️"
+]
+};
+
+function abrir(id){
+document.getElementById("titulo").innerText=episodios[id][0];
+document.getElementById("texto").innerText=episodios[id][1];
+document.getElementById("modal").classList.add("show");
+}
+function fechar(){
+document.getElementById("modal").classList.remove("show");
+}
+</script>
+</body>
+</html>
+
